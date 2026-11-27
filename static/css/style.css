@@ -21,9 +21,9 @@
     --max-width: 1100px;
     /* Slightly tighter container for classic read */
 
-    --font-heading: 'Manrope', sans-serif;
+    --font-heading: 'Playfair Display', serif;
     /* Classic Serif for headings */
-    --font-body: 'Inter', sans-serif;
+    --font-body: 'Lato', sans-serif;
     /* Clean Sans-Serif for readability */
 }
 
@@ -156,8 +156,9 @@ img {
 
 /* Header - Minimal & Clean */
 .header {
-    background-color: var(--bg-white);
-    border-bottom: 1px solid #e0e0e0;
+    background-color: #f5f7fa;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(44, 62, 80, 0.05);
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -169,8 +170,7 @@ img {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 130px;
-    /* Increased to accommodate larger logo inside */
+    height: 135px;
 }
 
 .logo-link {
@@ -186,8 +186,7 @@ img {
 }
 
 .logo-img {
-    height: 110px;
-    /* Big and clear, contained in header */
+    height: 125px;
     width: auto;
     display: block;
 }
@@ -198,17 +197,17 @@ img {
 
 .nav-links {
     display: flex;
-    gap: 40px;
+    gap: 25px;
 }
 
 .nav-links a {
     font-family: var(--font-body);
     font-weight: 500;
-    font-size: 0.95rem;
+    font-size: 0.82rem;
     color: var(--text-dark);
     text-transform: uppercase;
-    letter-spacing: 1px;
-    padding-bottom: 5px;
+    letter-spacing: 1.2px;
+    padding-bottom: 4px;
     border-bottom: 2px solid transparent;
 }
 
@@ -220,7 +219,8 @@ img {
 
 /* Hero - Subtle */
 .hero {
-    height: 500px;
+    height: calc(100vh - 135px);
+    min-height: 550px;
     background-color: #dcdcdc;
     /* Fallback */
     /* Use a more architectural/black and white or desaturated image */
@@ -504,39 +504,50 @@ img {
 
 /* Footer - Simple & Sober */
 .footer {
-    background-color: #212529;
-    /* Dark Grey/Black */
+    background-color: #1e252b;
     color: #ababab;
-    padding-top: 60px;
+    padding-top: 30px;
     margin-top: auto;
-    font-size: 0.9rem;
+    font-family: var(--font-body);
 }
 
 .footer h3 {
     color: #ffffff;
-    font-size: 1.1rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 2px;
-    margin-bottom: 25px;
-    font-weight: 600;
+    margin-bottom: 14px;
 }
 
 .footer-col p {
-    margin-bottom: 15px;
+    font-family: var(--font-body);
+    font-weight: 400;
+    margin-bottom: 8px;
     line-height: 1.6;
+    font-size: 0.82rem;
 }
 
-.footer-col i {
-    width: 20px;
-    color: var(--white);
-    margin-right: 10px;
+.footer-col a {
+    font-family: var(--font-body);
+    font-weight: 400;
+    color: #ccc;
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-col a:hover {
+    color: #ffffff !important;
+    text-decoration: underline !important;
 }
 
 .footer-bottom {
-    background-color: #1a1e21;
-    border-top: 1px solid #2c3034;
-    padding: 25px 0;
-    margin-top: 60px;
+    background-color: #151a1e;
+    border-top: 1px solid #283038;
+    padding: 12px 0;
+    font-family: var(--font-body);
 }
 
 .social-links a {
@@ -612,8 +623,9 @@ img {
 
 /* Header - Left Logo / Right Nav Layout */
 .header {
-    background-color: var(--bg-white);
-    border-bottom: 1px solid #e0e0e0;
+    background-color: #f5f7fa;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(44, 62, 80, 0.05);
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -624,13 +636,9 @@ img {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 220px;
-    /* Matched to logo height */
-    padding: 0 100px;
-    /* More centered, less edge-hugging */
-    max-width: 100%;
-    margin: 0;
-    width: 100%;
+    height: 135px;
+    padding-top: 5px;
+    padding-bottom: 5px;
 }
 
 .header-content-wrapper {
@@ -641,13 +649,12 @@ img {
     display: block;
     line-height: 0;
     position: static;
-    /* No hanging */
     margin: 0;
     padding: 0;
 }
 
 .logo-img {
-    height: 220px !important;
+    height: 125px !important;
     width: auto;
     display: block;
     object-fit: contain;
@@ -659,15 +666,7 @@ img {
 
 .nav-links {
     display: flex;
-    gap: 30px;
-    align-items: center;
-    margin: 0;
-    padding: 0;
-}
-
-.nav-links {
-    display: flex;
-    gap: 40px;
+    gap: 25px;
     align-items: center;
     margin: 0;
     padding: 0;
@@ -680,13 +679,13 @@ img {
 .nav-links a {
     font-family: var(--font-body);
     font-weight: 500;
-    font-size: 1rem;
+    font-size: 0.82rem;
     color: var(--text-dark);
     text-transform: uppercase;
-    letter-spacing: 2px;
-    padding-bottom: 5px;
+    letter-spacing: 1.2px;
+    padding-bottom: 4px;
     border-bottom: 2px solid transparent;
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
 }
 
 .nav-links a:hover {
@@ -800,13 +799,9 @@ img {
     text-align: center;
 }
 
-.footer h3 {
-    text-transform: none !important;
-}
-
-.footer-bottom {
-    text-align: right !important;
-    padding: 25px 100px !important;
+.social-links a:hover {
+    color: #ffffff !important;
+    background: none !important;
 }
 
 @keyframes ticker {
@@ -866,10 +861,9 @@ img {
     }
 
     .logo-img {
-        height: 90px !important;
-        /* Smaller logo for mobile to prevent taking up screen */
+        height: 60px !important;
         width: auto !important;
-        margin-bottom: 15px;
+        margin-bottom: 12px;
     }
 
     .nav-links {
@@ -892,10 +886,8 @@ img {
     /* Hero Fixes */
     .hero {
         height: auto;
-        /* Let content dictate height + padding */
-        min-height: 400px;
-        padding: 80px 20px 60px 20px;
-        /* Top padding ensures text clears header */
+        min-height: calc(100vh - 120px);
+        padding: 60px 20px;
         background-position: center;
     }
 

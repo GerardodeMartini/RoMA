@@ -78,8 +78,6 @@ def add_project(request):
             project = form.save()
             for f in request.FILES.getlist('extra_images'):
                 ProjectImage.objects.create(project=project, image=f)
-            for f in request.FILES.getlist('extra_images'):
-                ProjectImage.objects.create(project=project, image=f)
             
             # Process video URLs handled by generic CharField in form (not bound to model directly)
             video_urls_raw = form.cleaned_data.get('video_urls')
@@ -105,8 +103,6 @@ def edit_project(request, pk):
         if form.is_valid():
             form.save()
             # Handle new uploads
-            for f in request.FILES.getlist('extra_images'):
-                ProjectImage.objects.create(project=project, image=f)
             for f in request.FILES.getlist('extra_images'):
                 ProjectImage.objects.create(project=project, image=f)
             

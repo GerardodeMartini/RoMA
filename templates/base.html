@@ -6,14 +6,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RoMA | Ingeniería Civil e Industrial</title>
-    <!-- Fonts: Manrope (Headlines) & Inter (Body) from Google Stitch -->
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Playfair Display (Serif) & Lato (Sans) for Classic Look -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=1.0.1">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=1.1.5">
     {% block extra_head %}{% endblock %}
 </head>
 
@@ -24,7 +26,7 @@
         <div class="container header-container">
             <!-- Logo (Left) -->
             <a href="{% url 'inicio' %}" class="logo-link">
-                <img src="{% static 'img/logo_roma_white.png' %}" alt="Logo Ingeniería RoMA" class="logo-img">
+                <img src="{% static 'img/logo_roma_header.png' %}" alt="Logo Ingeniería RoMA" class="logo-img">
             </a>
 
             <!-- Navigation (Right) -->
@@ -52,53 +54,79 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-col">
-                <h3>Ingeniería RoMA</h3>
-                <p>Soluciones integrales en ingeniería civil e industrial.</p>
-            </div>
-            <div class="footer-col" id="contacto">
-                <h3>Contacto</h3>
-                <p><i class="fa fa-envelope"></i> oys.ing.roma@gmail.com</p>
-                <div style="margin-top: 10px;">
-                    <p style="margin-bottom: 8px;">
-                        <a href="https://wa.me/5492954330377?text=Hola%20Miguel%2C%20estuve%20viendo%20el%20Sitio%20de%20RoMA%20y%20quer%C3%ADa%20consultarles%20por%20un%20proyecto%20de"
-                            target="_blank" style="color: #ccc; text-decoration: none;">
-                            <i class="fab fa-whatsapp" style="color: #25d366; font-size: 1.1em;"></i> 2954-330377 (Ing.
-                            Miguel Díaz)
-                        </a>
-                    </p>
-                    <p>
-                        <a href="https://wa.me/5493517632522?text=Hola%20Rodrigo%2C%20estuve%20viendo%20el%20Sitio%20de%20RoMA%20y%20quer%C3%ADa%20consultarles%20por%20un%20proyecto%20de"
-                            target="_blank" style="color: #ccc; text-decoration: none;">
-                            <i class="fab fa-whatsapp" style="color: #25d366; font-size: 1.1em;"></i> 351-7632522 (Ing.
-                            Rodrigo Díaz)
-                        </a>
-                    </p>
+        <div class="container">
+            <div class="row footer-content align-items-start">
+                <!-- Columna 1: Ingeniería RoMA -->
+                <div class="col-lg-4 col-md-4 col-12 mb-3 mb-md-0 footer-col align-self-center">
+                    <a href="{% url 'inicio' %}" class="d-inline-block" style="text-decoration: none; line-height: 1;">
+                        <img src="{% static 'img/logo_roma_text_white.png' %}" alt="Ingeniería RoMA - Obras y Servicios" style="max-height: 30px; width: auto; object-fit: contain; display: block;">
+                    </a>
                 </div>
-                <p style="margin-top: 10px;"><i class="fa fa-map-marker-alt"></i> Santa Rosa, La Pampa, Argentina</p>
-            </div>
-            <div class="footer-col">
-                <h3>Síguenos</h3>
-                <div class="social-links">
-                    <a href="https://www.instagram.com/_oys.ing.roma?igsh=OHRpMXhoM29hNGZn" target="_blank"><i
-                            class="fab fa-instagram"></i></a>
+
+                <!-- Columna 2: Contacto -->
+                <div class="col-lg-4 col-md-4 col-12 mb-3 mb-md-0 footer-col d-flex justify-content-md-center justify-content-start" id="contacto">
+                    <div class="d-flex align-items-start" style="gap: 16px;">
+                        <h3 class="mb-0 text-nowrap" style="margin-top: 0; line-height: 1.2;">Contacto</h3>
+                        <div class="contact-details">
+                            <p class="mb-1">
+                                <i class="fa fa-envelope" style="color: #bbb; width: 15px;"></i>
+                                <a href="mailto:oys.ing.roma@gmail.com">oys.ing.roma@gmail.com</a>
+                            </p>
+                            <p class="mb-1">
+                                <a href="https://wa.me/5492954330377?text=Hola%20Miguel%2C%20estuve%20viendo%20el%20Sitio%20de%20RoMA%20y%20quer%C3%ADa%20consultarles%20por%20un%20proyecto%20de"
+                                    target="_blank">
+                                    <i class="fab fa-whatsapp" style="color: #25d366; font-size: 0.95em; width: 15px;"></i> 2954-330377 (Ing. Miguel Díaz)
+                                </a>
+                            </p>
+                            <p class="mb-1">
+                                <a href="https://wa.me/5493517632522?text=Hola%20Rodrigo%2C%20estuve%20viendo%20el%20Sitio%20de%20RoMA%20y%20quer%C3%ADa%20consultarles%20por%20un%20proyecto%20de"
+                                    target="_blank">
+                                    <i class="fab fa-whatsapp" style="color: #25d366; font-size: 0.95em; width: 15px;"></i> 351-7632522 (Ing. Rodrigo Díaz)
+                                </a>
+                            </p>
+                            <p class="mb-0">
+                                <i class="fa fa-map-marker-alt" style="color: #bbb; width: 15px;"></i> Santa Rosa, La Pampa, Argentina
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna 3: Síguenos -->
+                <div class="col-lg-4 col-md-4 col-12 footer-col d-flex justify-content-md-end justify-content-start">
+                    <div class="d-flex align-items-center" style="margin-top: 0;">
+                        <h3 class="mb-0" style="margin-top: 0; margin-bottom: 0 !important; line-height: 1.2;">Síguenos</h3>
+                        <a href="https://www.instagram.com/_oys.ing.roma?igsh=OHRpMXhoM29hNGZn" target="_blank" title="Instagram"
+                           style="color: #ccc; font-size: 1rem; text-decoration: none; display: inline-flex; align-items: center; margin-left: 10px;">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="footer-bottom"
-            style="display: flex; justify-content: space-between; align-items: center; padding: 15px 100px;">
-            <!-- Weather Widget -->
-            <div class="weather-widget-container"
-                style="overflow: hidden; width: 60%; white-space: nowrap; color: #aaa; font-size: 0.9rem; text-align: left;">
-                <div id="weather-ticker" style="display: inline-block; animation: ticker 40s linear infinite;">
-                    <span class="weather-item">Cargando clima...</span>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom mt-5">
+            <div class="container">
+                <div class="row align-items-center justify-content-between">
+                    <!-- Weather Widget -->
+                    <div class="col-md-5 col-12 mb-3 mb-md-0 text-left">
+                        <div class="weather-widget-container"
+                            style="overflow: hidden; max-width: 100%; white-space: nowrap; color: #888; font-size: 0.82rem;">
+                            <div id="weather-ticker" style="display: inline-block; animation: ticker 40s linear infinite;">
+                                <span class="weather-item">Cargando clima...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Copyright -->
+                    <div class="col-md-7 col-12 text-md-right text-left">
+                        <p class="copyright mb-0" style="color: #888; font-size: 0.82rem; white-space: nowrap;">
+                            &copy; {% now "Y" %} RoMA Ingeniería y <a href="https://portfolio.gdemar.com.ar/" target="_blank"
+                                style="color: #aaa; text-decoration: none;">GdeMar</a>. Todos los derechos reservados.
+                        </p>
+                    </div>
                 </div>
             </div>
-
-            <p class="copyright" style="margin: 0; color: #888;">&copy; {% now "Y" %} RoMA Ingeniería y <a
-                    href="https://portfolio.gdemar.com.ar/" target="_blank"
-                    style="color: #888; text-decoration: none;">GdeMar</a>. Todos los derechos reservados.</p>
         </div>
     </footer>
 
