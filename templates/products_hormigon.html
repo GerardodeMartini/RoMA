@@ -24,7 +24,7 @@
                         style="height: 250px; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; overflow: hidden;"
                         onclick='openProductModal(this)' data-title="{{ p.title }}"
                         data-price="{{ p.price|default_if_none:'0' }}" data-dimensions="{{ p.dimensions }}"
-                        data-description="{{ p.description|escapejs }}"
+                        data-description="{{ p.description }}"
                         data-images="{{ p.image.url }}{% for img in p.images.all %},{{ img.image.url }}{% endfor %}">
 
                         {% if p.image %}

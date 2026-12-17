@@ -337,7 +337,7 @@
                              data-typology="{{ p.typology }}"
                              data-rectified="{{ p.rectified }}"
                              data-usage="{{ p.usage }}"
-                             data-description="{{ p.description|escapejs }}"
+                             data-description="{{ p.description }}"
                              data-images="{{ p.image.url }}{% for img in p.images.all %},{{ img.image.url }}{% endfor %}">
                             
                             <img src="{{ p.image.url }}" alt="{{ p.title }}" loading="lazy" decoding="async">
@@ -484,7 +484,7 @@
                         </div>
 
                         <!-- Description -->
-                        <div id="modalDesc" class="mb-4" style="color: var(--text-medium); font-size: 0.9rem; line-height: 1.5; border-left: 3px solid var(--primary-color); padding-left: 12px; font-style: italic;"></div>
+                        <div id="modalDesc" class="mb-4" style="color: var(--text-medium); font-size: 0.9rem; line-height: 1.5; border-left: 3px solid var(--primary-color); padding-left: 12px; font-style: italic; white-space: pre-line;"></div>
 
                         <!-- Material Calculator Box -->
                         <div class="calculator-box mb-3">
