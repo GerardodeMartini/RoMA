@@ -25,12 +25,12 @@ def porcelanatos(request):
     # Definition of categories to display and their mapping to DB codes
     # Use tuple (DB_CODE, Display Label, HTML ID)
     category_map = [
-        ('CEMENTO', 'Línea Cemento', 'cemento', 'linea_cemento.jpeg'),
-        ('MADERA', 'Línea Madera', 'madera', 'linea_madera.jpeg'),
-        ('MARMOL', 'Línea Mármol', 'marmol', 'linea_marmol.jpeg'),
-        ('PIEDRA', 'Línea Urban Stone', 'urban-stone', 'linea_urban_stone.jpeg'),
-        ('EXTERIOR', 'Línea Pileta', 'pileta', 'linea_pileta.jpeg'),
-        ('INTERIOR', 'Línea Blanca', 'blanca', 'linea_blanca.jpeg'),
+        ('CEMENTO', 'Línea Cemento', 'cemento', 'linea_cemento.webp'),
+        ('MADERA', 'Línea Madera', 'madera', 'linea_madera.webp'),
+        ('MARMOL', 'Línea Mármol', 'marmol', 'linea_marmol.webp'),
+        ('PIEDRA', 'Línea Urban Stone', 'urban-stone', 'linea_urban_stone.webp'),
+        ('EXTERIOR', 'Línea Pileta', 'pileta', 'linea_pileta.webp'),
+        ('INTERIOR', 'Línea Blanca', 'blanca', 'linea_blanca.webp'),
         ('OTRO', 'Otros', 'otros', None),
     ]
     

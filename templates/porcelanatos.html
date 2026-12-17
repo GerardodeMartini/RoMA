@@ -7,7 +7,7 @@
     .catalog-hero {
         height: 300px;
         background-color: var(--primary-color);
-        background-image: linear-gradient(rgba(44, 62, 80, 0.85), rgba(44, 62, 80, 0.85)), url('{% static "img/porcelanatos/linea_marmol.jpeg" %}');
+        background-image: linear-gradient(rgba(44, 62, 80, 0.85), rgba(44, 62, 80, 0.85)), url('{% static "img/porcelanatos/linea_marmol.webp" %}');
         background-size: cover;
         background-position: center;
         display: flex;
@@ -43,23 +43,116 @@
         margin-bottom: 80px;
     }
 
-    .category-cover {
+    .category-cover-banner {
+        display: grid;
+        grid-template-columns: 1fr 1.45fr;
+        width: 100%;
         border-radius: 4px;
         overflow: hidden;
-        border: 1px solid #e5e5e5;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-        height: 260px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 15px rgba(44, 62, 80, 0.05);
+        background-color: #f5f7fa;
+        min-height: 320px;
     }
 
-    .category-cover img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+    .category-cover-info {
+        padding: 36px 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        text-align: left;
+        border-right: 1px solid #e2e8f0;
+    }
+
+    .category-cover-eyebrow {
+        font-family: var(--font-body);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--text-medium);
+        margin-bottom: 10px;
+    }
+
+    .category-cover-info h2 {
+        font-family: var(--font-heading);
+        font-size: 2rem;
+        font-weight: 400;
+        color: var(--primary-color);
+        margin: 0 0 14px 0;
+        line-height: 1.2;
+    }
+
+    .category-cover-divider {
+        width: 45px;
+        height: 2px;
+        background-color: var(--primary-color);
+        margin-bottom: 16px;
+    }
+
+    .category-cover-count {
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        color: var(--text-medium);
+        margin: 0;
+    }
+
+    .category-cover-media {
+        position: relative;
+        height: 340px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background-color: #eef1f5;
+        padding: 12px;
+    }
+
+    .category-cover-backdrop {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        filter: blur(20px) brightness(0.92);
+        transform: scale(1.12);
+        opacity: 0.55;
+    }
+
+    .category-cover-media img {
+        position: relative;
+        z-index: 1;
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 2px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
         transition: transform 0.6s ease;
     }
 
-    .category-cover:hover img {
+    .category-cover-banner:hover .category-cover-media img {
         transform: scale(1.02);
+    }
+
+    @media (max-width: 768px) {
+        .category-cover-banner {
+            grid-template-columns: 1fr;
+            min-height: auto;
+        }
+
+        .category-cover-info {
+            padding: 24px 20px;
+            border-right: none;
+            border-bottom: 1px solid #e2e8f0;
+            align-items: center;
+            text-align: center;
+        }
+
+        .category-cover-media {
+            height: 260px;
+        }
     }
 
     .porcelanato-card {
@@ -205,15 +298,26 @@
         <!-- Catalog Lines (Strictly in catalog order) -->
         {% for group in grouped_products %}
         <div id="{{ group.id }}" class="category-block">
-            <!-- Line Title matching Home section-title -->
+            {% if group.cover_image %}
+            <!-- Category Cover Editorial Split Banner -->
+            <div class="category-cover-banner mb-4">
+                <div class="category-cover-info">
+                    <span class="category-cover-eyebrow">Catálogo de Revestimientos</span>
+                    <h2>{{ group.label }}</h2>
+                    <div class="category-cover-divider"></div>
+                    <p class="category-cover-count">
+                        <i class="fa fa-layer-group mr-1" style="color: var(--primary-color);"></i>
+                        {{ group.items|length }} {% if group.items|length == 1 %}modelo disponible{% else %}modelos disponibles{% endif %}
+                    </p>
+                </div>
+                <div class="category-cover-media">
+                    <div class="category-cover-backdrop" style="background-image: url('{% static 'img/porcelanatos/' %}{{ group.cover_image }}');"></div>
+                    <img src="{% static 'img/porcelanatos/' %}{{ group.cover_image }}" alt="{{ group.label }}" loading="lazy" decoding="async">
+                </div>
+            </div>
+            {% else %}
             <div class="text-center mb-4">
                 <h2 class="section-title">{{ group.label }}</h2>
-            </div>
-
-            {% if group.cover_image %}
-            <!-- Category Cover Banner -->
-            <div class="category-cover mb-4">
-                <img src="{% static 'img/porcelanatos/' %}{{ group.cover_image }}" alt="{{ group.label }}">
             </div>
             {% endif %}
 
@@ -236,7 +340,7 @@
                              data-description="{{ p.description|escapejs }}"
                              data-images="{{ p.image.url }}{% for img in p.images.all %},{{ img.image.url }}{% endfor %}">
                             
-                            <img src="{{ p.image.url }}" alt="{{ p.title }}">
+                            <img src="{{ p.image.url }}" alt="{{ p.title }}" loading="lazy" decoding="async">
 
                             {% if p.brand %}
                             <span class="badge badge-light position-absolute" style="top: 12px; left: 12px; border: 1px solid #ddd; font-size: 0.7rem; padding: 4px 8px; text-transform: uppercase; letter-spacing: 0.5px; border-radius: 2px;">
@@ -480,8 +584,8 @@
         // Pre-fill WhatsApp message
         const waBtn = document.getElementById('modalWhatsAppBtn');
         if (waBtn) {
-            const msg = encodeURIComponent(`Hola, estuve viendo el catálogo de RoMA y quería consultar por el porcelanato "${title}".`);
-            waBtn.href = `https://wa.me/5492954330377?text=${msg}`;
+            const msg = encodeURIComponent(`Hola Rodrigo, vi el porcelanato ${title} queria consultarte:`);
+            waBtn.href = `https://wa.me/5493517632522?text=${msg}`;
         }
 
         // Render carousel slides

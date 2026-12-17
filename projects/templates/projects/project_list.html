@@ -27,7 +27,7 @@
             <div class="project-card">
                 <div class="project-image">
                     {% if project.main_image %}
-                    <img src="{{ project.main_image.url }}" alt="{{ project.title }}">
+                    <img src="{{ project.main_image.url }}" alt="{{ project.title }}" loading="lazy" decoding="async">
                     {% else %}
                     <div class="no-image">Sin Imagen</div>
                     {% endif %}

@@ -28,7 +28,7 @@
                         data-images="{{ p.image.url }}{% for img in p.images.all %},{{ img.image.url }}{% endfor %}">
 
                         {% if p.image %}
-                        <img src="{{ p.image.url }}" alt="{{ p.title }}" class="img-fluid clickable-image">
+                        <img src="{{ p.image.url }}" alt="{{ p.title }}" class="img-fluid clickable-image" loading="lazy" decoding="async">
                         {% endif %}
                     </div>
                     <div class="product-info p-3">
